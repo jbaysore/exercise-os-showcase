@@ -1,0 +1,574 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark editorial — LineScience structure, not the old cramped ops console. */
+  --background: #0a0a0a;
+  --foreground: #e8e8e8;
+  --surface: #161616;
+  --surface-raised: #1e1e1e;
+  --surface-hover: #222222;
+  --border: #2e2e2e;
+  --border-strong: #3d3d3d;
+  --muted: #9a9a9a;
+  --muted-strong: #6e6e6e;
+  --accent: #7dba98;
+  --accent-strong: #3d5c4c;
+  --accent-muted: rgba(125, 186, 152, 0.14);
+  --danger: #e07070;
+  --danger-muted: rgba(224, 112, 112, 0.12);
+  --space-unit: 0.9rem;
+  /* Default to a usable list width; Settings can still widen. */
+  --content-max: 72rem;
+  --radius: 10px;
+  --control-h: 2.35rem;
+  /* Height of any bar pinned above the shell. Only the sandbox demo uses one. */
+  --shell-top: 0px;
+  /* Height of the fixed mobile tab bar (app-shell.tsx). Content must clear it. */
+  --mobile-nav-h: 3.5rem;
+  /* Status-bar strip the installed iOS app draws under. Zero in a normal
+     browser, and only ever non-zero because layout.tsx sets viewport-fit. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* Height of the sticky mobile top bar, including the strip above it: the bar
+     has to paint that strip itself, or content scrolls through it. Sticky step
+     headers offset by this, so they follow the bar down automatically. */
+  --app-header-h: calc(3.25rem + var(--safe-top));
+}
+
+html[data-demo="1"] {
+  --shell-top: 2rem;
+}
+
+html[data-width="comfortable"] {
+  --content-max: 72rem;
+}
+
+html[data-width="wide"] {
+  --content-max: 110rem;
+}
+
+html[data-width="full"] {
+  --content-max: none;
+}
+
+html[data-accent="blue"] {
+  --accent: #7dba98;
+  --accent-strong: #3d5c4c;
+  --accent-muted: rgba(125, 186, 152, 0.14);
+}
+
+html[data-accent="teal"] {
+  --accent: #14b8a6;
+  --accent-strong: #0f766e;
+  --accent-muted: rgba(20, 184, 166, 0.14);
+}
+
+html[data-accent="amber"] {
+  --accent: #f59e0b;
+  --accent-strong: #b45309;
+  --accent-muted: rgba(245, 158, 11, 0.14);
+}
+
+html[data-density="compact"] {
+  --space-unit: 0.6rem;
+  --control-h: 2rem;
+}
+
+html[data-density="compact"] body {
+  font-size: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-family);
+  --font-mono: var(--font-mono-family);
+  --font-display: var(--font-display-family);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--background);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 12% -8%,
+    rgba(125, 186, 152, 0.09),
+    transparent 55%
+  );
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans-family), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* —— Editorial chrome primitives —— */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--control-h);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0b1220;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.btn-danger {
+  background: var(--danger-muted);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 22%, transparent);
+}
+
+.btn-sm {
+  min-height: 1.85rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+.text-action {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.text-action:hover {
+  filter: brightness(1.1);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panel-raised {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+
+.section-rule {
+  border-top: 1px solid var(--border);
+  padding-top: calc(var(--space-unit) * 1.25);
+  margin-top: calc(var(--space-unit) * 1.25);
+}
+
+.page-header {
+  margin-bottom: calc(var(--space-unit) * 2);
+}
+
+.page-header > p:first-of-type {
+  font-family: var(--font-mono-family), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page-header h1 {
+  font-family: var(--font-display-family), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.page-header .page-sub {
+  margin-top: 0.55rem;
+  max-width: 36rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.brand-wordmark {
+  font-family: var(--font-display-family), Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.week-heading {
+  font-family: var(--font-display-family), Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.week-kicker {
+  font-family: var(--font-mono-family), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.build-tools {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.85rem 1.1rem;
+}
+
+.build-tools > summary {
+  cursor: pointer;
+  font-family: var(--font-display-family), Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  list-style: none;
+}
+
+.build-tools > summary::-webkit-details-marker {
+  display: none;
+}
+
+.build-tools-body {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.plan-build-workspace:not([data-selecting="true"]) [data-bulk-select] {
+  display: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 1.75);
+  /* Keep padding here (not Tailwind pt-*) so it is not overridden by cascade.
+     This rule is unlayered and Tailwind utilities sit in @layer utilities, so
+     unlayered wins — a pb-* on <main> would be silently dead. The bottom value
+     must therefore clear the fixed mobile tab bar itself, plus the iOS home
+     indicator, or the last card is unreachable behind the bar. */
+  padding-top: 2.25rem;
+  padding-bottom: calc(
+    var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 1.25rem
+  );
+  /* viewport-fit=cover exposes side insets too, and in landscape on a notched
+     phone the notch eats into one edge — keep text clear of it. */
+  padding-left: max(1rem, calc(var(--space-unit) * 1.75), var(--safe-left));
+  padding-right: max(1rem, calc(var(--space-unit) * 1.75), var(--safe-right));
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding-top: 2.75rem;
+    /* Tab bar is md:hidden, so no clearance needed here. */
+    padding-bottom: 1.75rem;
+    padding-left: max(1.5rem, calc(var(--space-unit) * 2.25), var(--safe-left));
+    padding-right: max(
+      1.5rem,
+      calc(var(--space-unit) * 2.25),
+      var(--safe-right)
+    );
+  }
+}
+
+/**
+ * Stepped logging forms (stepped-form.tsx).
+ *
+ * A logging form runs to several screens on a phone, and scrolling one costs
+ * you the header along with your place in the form. Below `md` we reveal a
+ * single step at a time; from `md` up every step renders at once and the step
+ * chrome disappears, so desktop keeps the single-screen entry it already had.
+ *
+ * Hidden steps are display:none rather than unmounted, so their fields still
+ * submit with the form — the wizard is presentation, not a different payload.
+ */
+.stepped-form-chrome {
+  display: none;
+}
+
+.stepped-form-anchor {
+  /* Land a newly shown step below both sticky bars, not underneath them. */
+  scroll-margin-top: calc(var(--shell-top) + var(--app-header-h) + 0.75rem);
+}
+
+@media (max-width: 767px) {
+  .stepped-form [data-step]:not([data-step-active]) {
+    display: none;
+  }
+
+  .stepped-form-chrome {
+    display: flex;
+  }
+
+  /* The sticky step header sits directly under the app's top bar. Needs its own
+     class: `:first-of-type` would match the anchor div, not this one. */
+  .stepped-form-stickyhead {
+    top: calc(var(--shell-top) + var(--app-header-h));
+  }
+
+  /* Save belongs to the last step; every earlier step ends in Next. */
+  .stepped-form:not([data-on-last]) .stepped-form-submit {
+    display: none;
+  }
+}
+
+/* Centered, roomy modal shell for stepped wizards. */
+.wizard-dialog {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 50;
+  margin: 0;
+  width: min(52rem, calc(100vw - 2rem));
+  max-height: min(92vh, 56rem);
+  transform: translate(-50%, -50%);
+  overflow-y: auto;
+  padding: 0;
+  color: var(--foreground);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.wizard-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.wizard-dialog-sm {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: min(90vh, 44rem);
+}
+
+.nav-rail-active {
+  position: relative;
+  background: var(--accent-muted);
+  color: var(--foreground);
+}
+
+.nav-rail-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+
+.segment-track {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+
+.segment-track a,
+.segment-track button {
+  border-radius: calc(var(--radius) - 1px);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.segment-track a[aria-current="page"],
+.segment-track a.segment-active,
+.segment-track button.segment-active {
+  background: var(--accent-strong);
+  color: #f8fafc;
+}
+
+/**
+ * Grids that turn extra window width into extra columns, instead of stretching
+ * a fixed number of cards ever wider.
+ */
+@utility tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+@utility card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+@utility prose-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+}
+
+@utility field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+/* Login backdrop — topographic contours, one traced route, two slow glows. */
+.login-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+}
+
+.login-glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+
+.login-glow-a {
+  top: -25vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, rgba(125, 186, 152, 0.35), transparent 65%);
+  animation: login-drift-a 28s ease-in-out infinite alternate;
+}
+
+.login-glow-b {
+  right: -20vmax;
+  bottom: -30vmax;
+  background: radial-gradient(circle, rgba(61, 92, 76, 0.55), transparent 65%);
+  animation: login-drift-b 34s ease-in-out infinite alternate;
+}
+
+.login-topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.login-route {
+  stroke-dasharray: 2600;
+  stroke-dashoffset: 2600;
+  animation: login-trace 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+.login-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(10, 10, 10, 0.85) 100%);
+}
+
+.login-hero-title {
+  font-family: var(--font-display-family), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--foreground);
+}
+
+.login-hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.login-card {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes login-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes login-drift-a {
+  to {
+    transform: translate(8vmax, 6vmax);
+  }
+}
+
+@keyframes login-drift-b {
+  to {
+    transform: translate(-6vmax, -8vmax);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-glow-a,
+  .login-glow-b {
+    animation: none;
+  }
+  .login-route {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE `plans` ADD `status` text DEFAULT 'active' NOT NULL;

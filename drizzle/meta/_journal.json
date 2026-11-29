@@ -1,0 +1,230 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1785363933647,
+      "tag": "0000_audit_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1785364361822,
+      "tag": "0001_phase1_domain",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1785364948711,
+      "tag": "0002_phase2_imports",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1785365100510,
+      "tag": "0003_phase3_coach",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1785365223204,
+      "tag": "0004_phase4_injuries",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1785365503799,
+      "tag": "0005_phase5_expand",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1785366000000,
+      "tag": "0006_phase8_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1785400000000,
+      "tag": "0007_phase9_domains",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1785450000000,
+      "tag": "0008_garmin_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1785460000000,
+      "tag": "0009_swim_workouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1785470000000,
+      "tag": "0010_garmin_json_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1785480000000,
+      "tag": "0011_full_data_export",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1785490000000,
+      "tag": "0012_activity_detail_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1785500000000,
+      "tag": "0013_app_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1785505585228,
+      "tag": "0014_goal_priority",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1785506629999,
+      "tag": "0015_goal_targets",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1785513178941,
+      "tag": "0016_custom_workout_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1785542220314,
+      "tag": "0017_lucky_maginty",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1785543886608,
+      "tag": "0018_lethal_wild_pack",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1785688409812,
+      "tag": "0019_dashing_the_enforcers",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1785689387319,
+      "tag": "0020_flawless_machine_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1785694595910,
+      "tag": "0021_optimal_ben_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1785695356166,
+      "tag": "0022_boring_viper",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1785695544217,
+      "tag": "0023_modern_tarot",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1785773592267,
+      "tag": "0024_strength_exercise_rest",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1785775332132,
+      "tag": "0025_run_tier1_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1788462546140,
+      "tag": "0026_plan_block_outline",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1792781634062,
+      "tag": "0027_plan_match_dismissals",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1793214126741,
+      "tag": "0028_circuit_workouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1793215113429,
+      "tag": "0029_circuit_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1793215133502,
+      "tag": "0030_drop_circuit_workouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1794865056068,
+      "tag": "0031_plan_block_end_date",
+      "breakpoints": true
+    }
+  ]
+}

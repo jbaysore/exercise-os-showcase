@@ -1,0 +1,1 @@
+ALTER TABLE `strength_exercises` ADD `rest_seconds` integer;
